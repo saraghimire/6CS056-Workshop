@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Details</title>
-</head>
-<body>
+
+@extends('layouts.app')
+
+@section('title', 'Student Details')
+
+@section('content')
 
     <h1>Student Details</h1>
 
@@ -21,7 +19,12 @@
 
     <p>
         <strong>Date of Birth:</strong>
-        {{ $student->date_of_birth ?? 'Not provided' }}
+        {{ $student->date_of_birth?->format('Y-m-d') ?? 'Not provided' }}
+    </p>
+
+    <p>
+        <strong>Age:</strong>
+        {{ $student->age ?? 'Not available' }}
     </p>
 
     <br>
@@ -36,5 +39,4 @@
         Back to Students
     </a>
 
-</body>
-</html>
+@endsection

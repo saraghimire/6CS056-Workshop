@@ -1,24 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Student</title>
-</head>
-<body>
+
+@extends('layouts.app')
+
+@section('title', 'Add Student')
+
+@section('content')
 
     <h1>Add Student</h1>
-
-    @if ($errors->any())
-        <div>
-            <strong>Please fix the following errors:</strong>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
 
     <form action="{{ route('students.store') }}" method="POST">
         @csrf
@@ -65,5 +52,4 @@
 
     <a href="{{ route('students.index') }}">Back to Students</a>
 
-</body>
-</html>
+@endsection
