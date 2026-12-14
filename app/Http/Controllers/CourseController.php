@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Course;
 use App\Http\Requests\Course\StoreCourseRequest;
@@ -17,6 +18,27 @@ class CourseController extends Controller
                 $courses = auth()->user()->courses;
                 }
         return view('course.list', compact('courses'));
+    }
+
+    public function search(Request $request)
+    {
+        $search = $request->input('search');
+
+        $user = auth()->user();
+
+        if ($user->role === 'admin') {
+            $query = Course::query();
+        } else {
+            $query = $user->courses();
+            }
+
+        if (!empty($search)) {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
     }
 
     public function create()
